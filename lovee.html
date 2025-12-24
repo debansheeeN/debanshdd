@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FOR MY LOVE🫀🌏</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: white;
+      margin-top: 40px;
+      font-size: 38px;
+    }
+
+    p {
+      color: white;
+      font-size: 22px;
+      min-height: 40px;
+    }
+
+    .heart {
+      position: absolute;
+      animation: float 4s linear;
+      user-select: none;
+      pointer-events: none;
+      transform-origin: center;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: yellow;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: sparkleMove 3s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 1; }
+      50% { transform: translateY(50vh) rotate(180deg) scale(1); opacity: 0.8; }
+      100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    @keyframes sparkleMove {
+      0% { transform: translateY(100vh); opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>BAAIIBBBYY ONNKKITTT🫀🌏💖</h1>
+
+<p id="message">Sending love your way 💌</p>
+
+<script>
+  const messages = [
+    "You are my safe place 🫶",
+    "Life feels better with you ❤️",
+    "You make my world brighter ✨",
+    "I’m grateful for you 😌",
+    "You make my heart smile 💖",
+    "Every moment with you is magical ✨",
+    "Iloveeeyyoouuu thee mosttt"
+  ];
+
+  const heartColors = ["#ff4d88", "#ff66b2", "#ff1a66", "#ff99cc", "#ffb3d9"];
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = 12 + Math.random() * 24 + "px";
+    heart.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+    heart.style.animationDuration = 3 + Math.random() * 5 + "s";
+    heart.style.transform = `rotate(${Math.random() * 360}deg)`; // start rotation
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+  }
+
+  function createSparkle() {
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.width = 2 + Math.random() * 4 + "px";
+    sparkle.style.height = sparkle.style.width;
+    sparkle.style.animationDuration = 2 + Math.random() * 3 + "s";
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 7000);
+  }
+
+  function showRandomMessage() {
+    const random = Math.floor(Math.random() * messages.length);
+    document.getElementById("message").innerText = messages[random];
+  }
+
+  // Create hearts and sparkles continuously
+  setInterval(createHeart, 300);      // a new heart every 0.3s
+  setInterval(createSparkle, 400);    // a new sparkle every 0.4s
+  setInterval(showRandomMessage, 4000); // change message every 4s
+</script>
+
+</body>
+</html>
